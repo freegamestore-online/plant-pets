@@ -1,10 +1,10 @@
 @import "tailwindcss";
+@custom-variant tall (@media (min-height: 700px));
 @import "@freegamestore/games/theme.css";
 
-/* Tailwind scans the games SDK build for its class names (@freegamestore/games). */
+/* Tailwind scans the games SDK build for its class names. */
 @source "../node_modules/@freegamestore/games/dist";
 
-/* Token utilities: bg-panel, text-ink, text-muted, border-line, text-accent, text-danger, … */
 @theme inline {
   --color-paper: var(--paper);
   --color-panel: var(--panel);
@@ -15,60 +15,44 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-display: "Fraunces", serif;
+  --font-display: "Fraunces", "Manrope", system-ui, sans-serif;
 }
 
-/* Fonts loaded via <link> in index.html (Manrope + Fraunces from Google Fonts) */
-
 :root {
-  /* Neutrals */
-  --paper: #ffffff;
-  --ink: #1a1a1a;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --line-strong: #d1d5db;
-  --panel: #f9fafb;
-
-  /* Status */
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-
-  /* Accent */
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
-
-  /* Layout */
+  color-scheme: light dark;
+  --bg: #fffbf2;
+  --paper: #fffbf2;
+  --panel: #f6efe0;
+  --ink: #26301f;
+  --muted: #62695a;
+  --line: #e2d9c4;
+  --line-strong: #cbbfa4;
+  --success: #3f9142;
+  --warning: #dd8f14;
+  --danger: #c2352b;
+  --accent: #2f7a3d;
+  --accent-soft: #e3f0df;
   --radius: 1.25rem;
-
-  /* Game background (required by the brand-tokens check) */
-  --bg: #ffffff;
-
-  /* Fonts */
   font-family: "Manrope", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f0f0f;
-    --ink: #f5f5f5;
-    --muted: #9ca3af;
-    --line: #2d2d2d;
-    --line-strong: #404040;
-    --panel: #1a1a1a;
-
-    --success: #22c55e;
-    --warning: #fbbf24;
-    --danger: #ef4444;
-
-    --accent-soft: #1a2e26;
-
-    /* Game background (required by the brand-tokens check) */
-    --bg: #0f0f0f;
+    --bg: #161a13;
+    --paper: #161a13;
+    --panel: #22281d;
+    --ink: #f1f3e8;
+    --muted: #a9b29b;
+    --line: #363e2e;
+    --line-strong: #4c5641;
+    --success: #5dbb60;
+    --warning: #f0b040;
+    --danger: #f2796d;
+    --accent: #83cc7c;
+    --accent-soft: #24361f;
   }
 }
 
-/* Games are fullscreen — no document scroll, no text selection */
 html {
   height: 100%;
   overflow: hidden;
@@ -89,6 +73,15 @@ body {
 #root {
   height: 100%;
   overflow: hidden;
+}
+
+/* Opened from the home screen there is no browser bar: fill the whole screen and stay clear of the
+   status bar at the top and the notch at the sides. The shell itself handles the bottom. */
+#root > .fixed {
+  height: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 /* Mobile app frame: keep browser zoom and page overflow out of app gestures. */

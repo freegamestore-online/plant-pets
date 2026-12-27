@@ -1,14 +1,10 @@
-# template-game-canvas
+# Plant Pets
 
-## Mobile viewport defaults
+Choose a plant, name it and look after it the way you would a real one. Play it at https://plant-pets.freegamestore.online
 
-The app starts at device width with page zoom restricted by the viewport meta tag
-and `touch-action: pan-x pan-y` in `web/src/index.css`. The root clips horizontal
-page overflow; vertical scrolling and explicit inner scrollers remain available.
-Keep layouts responsive at 320px and put wide tables/carousels in their own scroll
-containers. Maps and game canvases can handle their own gestures.
+- Ten plants with four varieties each: sunflower, tomato, strawberry, basil, cactus, moth orchid, Swiss cheese plant, Venus flytrap, spider plant and bonsai.
+- Water, light, soil, feeding, repotting, pruning, pests, seasons, seeds and cuttings all matter, and too much is as bad as too little.
+- A care guide for each plant, a diary of what to expect, and four little games.
+- It works offline. Each home screen icon can keep a plant of its own.
 
-These defaults also apply when launched from the home screen. Browser or accessibility
-settings can override zoom restrictions. FGS compliance requires the viewport zoom
-restriction; provide game-level zoom controls for maps or images instead of removing
-it. Keep the app's text-size controls available.
+`pnpm install`, then `pnpm dev`, `pnpm test`, `pnpm typecheck` or `pnpm build`.

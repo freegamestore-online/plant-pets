@@ -6,3 +6,6 @@ dist
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Drawn by scripts/draw-icons.mjs at every build
+web/public/*.svg
